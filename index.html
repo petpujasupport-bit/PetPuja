@@ -128,7 +128,7 @@ dialog h3{text-align:center;font-size:24px}dialog p{text-align:center}
 <section class="dl" id="download"><div class="wrap"><h2>Hungry? Get the Pet Puja app</h2>
 <p style="max-width:50ch;margin:0 auto 22px">Order from home, pay your way and follow your food on the map.</p>
 <div class="cta"><a class="btn" href="#" data-dl>⬇️ Download for Android</a><a class="btn alt" href="#menu">Browse the menu first</a></div>
-<p class="tip">Open the downloaded file and choose Install. If asked, allow installs from this source.</p></div></section>
+<p class="tip">On the Drive page tap Download, then open the file and choose Install. If asked, allow installs from this source.</p></div></section>
 </main>
 
 <div class="bar" id="bar"><div class="wrap"><div class="t"><span id="cnt"></span><small>Estimate before taxes and delivery</small></div><a class="btn" href="#download" data-dl>Order in app</a></div></div>
@@ -142,7 +142,7 @@ dialog h3{text-align:center;font-size:24px}dialog p{text-align:center}
 
 <script>
 // Put your real links here
-var APP_URL="Pet-Puja-Food.apk";   // APK file sits next to this page
+var APP_URL="https://drive.google.com/file/d/1xdS5bJAYTKPQRRtf64kaTkNysU3dTZX9/view?usp=drivesdk";   // Google Drive link for the food app
 var MENU={
 "Kabab":["Chicken Satay|120|9 pcs","Chicken Tikka|100|6 pcs","Hariyali Tikka|120|6 pcs","Chicken Tandoori|130|1 stick","Paneer Tikka|150|8 pcs"],
 "Biryani":["Egg Biryani|80","Chicken Biryani|120","Handi Biryani|200","Mutton Biryani|250","Aloo Biryani|70"],
@@ -165,7 +165,7 @@ function draw(){var q=$("s").value.trim().toLowerCase(),h="";
  $("list").querySelectorAll(".q button").forEach(function(b){b.onclick=function(){var i=b.dataset.i;cart[i]=Math.max(0,(cart[i]||0)+(b.dataset.a=="+"?1:-1));if(!cart[i])delete cart[i];draw();bar()}})}
 function bar(){var n=0,t=0;for(var i in cart){n+=cart[i];t+=cart[i]*ALL[i].p}$("bar").classList.toggle("on",n>0);$("cnt").textContent=n+(n==1?" item":" items")+" · ₹"+t}
 function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display="none"},3200)}
-document.querySelectorAll("[data-dl]").forEach(function(a){if(APP_URL){a.href=APP_URL;a.setAttribute("download","Pet-Puja-Food.apk");a.addEventListener("click",function(){toast("Downloading Pet Puja app… open the file when it finishes.")})}
+document.querySelectorAll("[data-dl]").forEach(function(a){if(APP_URL){a.href=APP_URL;a.target="_blank";a.rel="noopener";a.addEventListener("click",function(){toast("Opening Google Drive… tap Download there, then open the file.")})}
  else a.addEventListener("click",function(e){if(a.getAttribute("href")=="#"){e.preventDefault();toast("The download link is coming soon.")}})});
 $("s").oninput=draw;
 $("th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
