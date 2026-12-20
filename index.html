@@ -74,6 +74,22 @@ footer{background:var(--red2);color:#fff;padding:20px 0 calc(20px + env(safe-are
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:40;display:none;max-width:90vw;text-align:center}
 @media(max-width:760px){.hero .wrap,.map{grid-template-columns:1fr}.steps{grid-template-columns:1fr}header nav a.h{display:none}.plate{order:-1;width:200px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+dialog{width:min(92vw,380px);padding:26px 24px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--chip));animation:dpop .25s ease}
+dialog::backdrop{background:#2a1510b3;backdrop-filter:blur(4px)}
+@keyframes dpop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.dlk{width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px;margin:0 auto 10px;box-shadow:0 6px 16px #c8102e55}
+dialog h3{text-align:center;font-size:24px}dialog p{text-align:center}
+.pwf{position:relative;display:flex;align-items:center}
+.pwf input{width:100%;height:50px;padding:0 50px 0 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 16px var(--bd);transition:border-color .15s,box-shadow .15s}
+.pwf input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px #f5b70040}
+.pwf.bad input{border-color:var(--red);animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.eye:hover{background:var(--chip);color:var(--red)}
+.eye svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}.eye.on .off{display:block}.eye.on .oo{display:none}
+#sl .btn{box-shadow:0 4px 12px #0002}
 </style>
 </head>
 <body>
@@ -118,10 +134,10 @@ footer{background:var(--red2);color:#fff;padding:20px 0 calc(20px + env(safe-are
 <div class="bar" id="bar"><div class="wrap"><div class="t"><span id="cnt"></span><small>Estimate before taxes and delivery</small></div><a class="btn" href="#download" data-dl>Order in app</a></div></div>
 <div id="toast" role="status"></div>
 <footer><div class="wrap">© Pet Puja Restaurant · Good Food, Good Mood <button id="stf" class="stf" aria-haspopup="dialog">Team</button></div></footer>
-<dialog id="sd"><h3>Pet Puja team apps</h3><p>For restaurant staff and delivery partners only. Enter the team password.</p>
-<form id="sf" onsubmit="return false"><input id="sp" type="password" placeholder="Team password" autocomplete="off" aria-label="Team password"><p id="se" role="alert" style="color:#c8102e;margin:6px 0 0;min-height:1.2em"></p>
+<dialog id="sd"><div class="dlk" aria-hidden="true">🔐</div><h3>Pet Puja team apps</h3><p>For restaurant staff and delivery partners only. Enter the team password.</p>
+<form id="sf" onsubmit="return false"><div class="pwf" id="pf"><input id="sp" type="password" placeholder="Team password" autocomplete="off" aria-label="Team password"><button type="button" class="eye" id="ey" aria-label="Show password"><svg viewBox="0 0 24 24" class="oo"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg viewBox="0 0 24 24" class="off"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 4.2A10.6 10.6 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg></button></div><p id="se" role="alert" style="color:#c8102e;margin:6px 0 0;min-height:1.2em"></p>
 <button class="btn" id="su" type="submit" style="width:100%;justify-content:center">🔓 Unlock</button></form>
-<div id="sl" hidden><a class="btn" id="ld" target="_blank" rel="noopener">🛵 Delivery partner app</a><a class="btn" id="lb" target="_blank" rel="noopener">🧾 Billing app</a></div>
+<div id="sl" hidden><a class="btn" id="ld" target="_blank" rel="noopener">🛵 Delivery partner app</a><a class="btn" id="lb" target="_blank" rel="noopener">🧾 Billing app</a><a class="btn" id="lk" target="_blank" rel="noopener">🍳 Kitchen app</a></div>
 <button class="btn alt" id="sx" style="width:100%;justify-content:center;margin-top:10px">Close</button></dialog>
 
 <script>
@@ -154,17 +170,18 @@ document.querySelectorAll("[data-dl]").forEach(function(a){if(APP_URL){a.href=AP
 $("s").oninput=draw;
 $("th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
 $("plate").onclick=function(){this.classList.toggle("go")};
-var LOCK="BQeWwiERC9Km9FeZgqgEmg/VkO65pL4/9BqUEm+cZ7FQ4RVD2jpiIOQvLzIUjoc1LklfXrlhx7yFwuTnBZ3MM9+XySWVUthpTqpjFng36iOzFGp+6uM9CqhYOIfrYrUn4Im7eRgQ95En8qqtGzjviM4fZdZP9cWbw3uj5ik/zM7BjkbgYbkS1MilWIapgnXcIZ0JY2NZk9BdBLB3NdvK0pQHSmE57uH1opeKVMnn1OWAow/+SHPxyqJFWsDroMrxPRX97aXftdGu+1FjMgCPnXFUqYrGG7RqHQWz7xt69vvFq/c=";
+var LOCK="ZWnHZGWG5AhQlHGLhOrYOkbGKU9dgF538NXcfAJSxN9hQ0L/+jDABHsFOZVl7meJPwvj5ekEXLeW3o43p7FsVCWuEGJiCpCnnWjHR9sE2wzMS1dEEyqFkT53IK+PYeNdZy3h5x7f3b3lPOv74rOCG9+YTzftezuWDL5ZupbbjhhOJ55KMyqfIa5egtqUxlkYa+FwlF54XQpf+EwkrbHpWfWD1U26+QiP+II4u9/Ov01bJMZ2tws6H8rZQfIb8ClNnDhrx0lxJO3M9+fGrf2iIf0x0wKzSTgBo8Ov3IX2p5WHhtf+/khsSelkRrdvXgvxEK/hj+6sAXsIggD8YzrYfd19f2sv6gbWs5/zsZL8MP7ZfBDNMSYmnm94nIw/KSnWV/ISoRaOKyDfyr+dp3xeIfKHRGDyodLQslqGBEwEmw==";
 function b64(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
 async function unlock(pw){var d=b64(LOCK),k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:d.slice(0,16),iterations:200000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(16,28)},key,d.slice(28));return JSON.parse(new TextDecoder().decode(pt))}
 $("stf").onclick=function(){$("sd").showModal()};
 $("sx").onclick=function(){$("sd").close()};
-$("sd").addEventListener("close",function(){$("sp").value="";$("se").textContent="";$("sl").hidden=true;$("sf").hidden=false});
+$("sd").addEventListener("close",function(){$("sp").type="password";$("ey").classList.remove("on");$("pf").classList.remove("bad");$("sp").value="";$("se").textContent="";$("sl").hidden=true;$("sf").hidden=false});
 $("sf").onsubmit=async function(e){e.preventDefault();$("se").textContent="";
- try{var o=await unlock($("sp").value);$("ld").href=o.d;$("lb").href=o.b;$("sf").hidden=true;$("sl").hidden=false}
- catch(x){$("se").textContent="Wrong password. Please try again."}};
+ try{var o=await unlock($("sp").value);$("ld").href=o.d;$("lb").href=o.b;$("lk").href=o.k;$("sf").hidden=true;$("sl").hidden=false}
+ catch(x){$("se").textContent="Wrong password. Please try again.";var f=$("pf");f.classList.remove("bad");void f.offsetWidth;f.classList.add("bad")}};
+$("ey").onclick=function(){var p=$("sp"),sh=p.type==="password";p.type=sh?"text":"password";this.classList.toggle("on",sh);this.setAttribute("aria-label",sh?"Hide password":"Show password");p.focus()};
 tabs();draw();
 </script>
 </body>
